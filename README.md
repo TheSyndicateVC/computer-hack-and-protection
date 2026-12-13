@@ -281,7 +281,7 @@ The folder was still on the disk. The scheduled task that used to start it was g
 
 ### 8. Closing the doors
 
-Following Claude's advice, the owner then took these protective measures:
+Finding the malware was only half the job. Every door the attacker had used, or could still use, now had to be shut. Following Claude's advice, the owner took these protective measures:
 
 - Deleted the malware folder from System32. The scheduled task that had started it was already gone, because the antivirus had quarantined it in March.
 - Removed the four Defender exclusions, including the ones for PowerShell and System32.
@@ -296,9 +296,9 @@ Following Claude's advice, the owner then took these protective measures:
 - Turned the second sign-in step back on, with passkeys, Google Authenticator and sign-in prompts on the owner's iPhones.
 - Signed out every session on every device, including the one from March and the one from Romania.
 
-A full scan of 1,062,740 items on 12 December found nothing. That scan came from the same product that never flagged the malware folder, so it shows only that nothing known to that product remains.
+Then came the question everyone asks after a cleanup: is the machine clean now? A full scan of 1,062,740 items on 12 December found nothing. But that scan came from the same product that had not noticed the malware folder in nine months, so its clean result proves only that nothing it recognizes is left.
 
-Windows was not reinstalled again. The last reinstall had not removed the malware, so this time the machine was cleaned item by item, against the records. A reinstall will follow only if anything new turns up.
+That is also why Windows was not reinstalled a second time. The first reinstall had been trusted completely, and two minutes after it finished, the malware's folder was already on the disk. This time the machine was cleaned against the evidence, one finding at a time. A fresh reinstall stays in reserve for the day anything new turns up.
 
 ### 9. Reference
 
