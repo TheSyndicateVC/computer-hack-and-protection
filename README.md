@@ -75,7 +75,7 @@ The rest of this account explains what the software is and how it hides, why a r
 
 **How it was found.** Not by a scanner. Claude read the Google account's security log and activity record. On the PC it read the antivirus's own history and its quarantine files, and the record of the March detections led to the folder. It then read Defender's log of settings changes, 1,629 entries long, and the Windows certificate stores, where five nameless root certificates were trusted to vouch for any website. It checked the browser's policies and the extensions in all 13 browser profiles, and compared every finding with the published research.
 
-**What was done.** The owner made every change himself. He deleted the folder, removed the four Defender exclusions and deleted the five certificates. He turned Defender's real-time protection on alongside the other antivirus, scheduled a weekly full scan, and placed System32 under Windows' controlled folder access. On the account he set a new password, added passkeys and an authenticator app, and signed out every session. On the platform he switched login notifications on. A full scan of 1,062,740 items on 12 December found nothing. That scan came from the same product that never flagged the folder, so it shows that nothing known to it remains, and no more than that.
+**What was done.** The owner made every change himself. He deleted the folder, removed the four Defender exclusions and deleted the five certificates. He turned Defender's real-time protection on alongside the other antivirus, scheduled a weekly full scan, and placed System32 under Windows' controlled folder access. On the account he set a new password, added passkeys and an authenticator app, and signed out every session. A full scan of 1,062,740 items on 12 December found nothing. That scan came from the same product that never flagged the folder, so it shows that nothing known to it remains, and no more than that.
 
 **What is not established.** Four things are not proven, and they are stated here once. It is not shown that the installer in the backup is the exact copy that was run. It is not known how the malware came through the reinstall. It is not known who created the five certificates. And there is no direct proof that this malware is what opened the mail account. Everything found fits that explanation.
 
@@ -281,29 +281,24 @@ The folder was still on the disk. The scheduled task that used to start it was g
 
 ### 8. Closing the doors
 
-The owner made every change himself. Claude checked each one afterward.
+Following Claude's advice, the owner then took these protective measures:
 
-**On the computer.**
-- He deleted the malware folder from System32. The scheduled task that started it was already gone, because the antivirus had quarantined it in March.
-- He removed the four Defender exclusions, including the ones for PowerShell and System32.
-- He deleted the five nameless root certificates, and a leftover root certificate from a VPN program he had uninstalled.
-- He switched Defender's real-time protection back on, alongside the other antivirus. To do that, he stopped the other product from registering itself as the computer's only antivirus. Tamper protection, which stops programs from changing Defender's settings, is on.
-- He scheduled a full Defender scan for every Sunday at midnight.
-- He turned on controlled folder access, a Windows feature that blocks unknown programs from changing protected folders, and added System32 to the protected list.
-- He deleted the fake TradingView installer from the cloud backup.
-- After the final check of services, startup entries, scheduled tasks and proxy settings, he removed the stored proxy address and some leftovers of programs he had already uninstalled.
+- Deleted the malware folder from System32. The scheduled task that had started it was already gone, because the antivirus had quarantined it in March.
+- Removed the four Defender exclusions, including the ones for PowerShell and System32.
+- Deleted the five nameless root certificates, and a leftover certificate from a VPN program that was no longer installed.
+- Switched Defender's real-time protection back on alongside the other antivirus, with tamper protection on.
+- Scheduled a full Defender scan for every Sunday at midnight.
+- Turned on controlled folder access, a Windows feature that blocks unknown programs from changing protected folders, and added System32 to it.
+- Deleted the fake TradingView installer from the cloud backup.
+- Removed the stored proxy address and the leftovers of programs that had already been uninstalled.
+- Switched on Enhanced Safe Browsing and secure DNS in the account's Chrome profile, and the antivirus program's browser extension in every profile.
+- Changed the Google account password twice, the second time from an iPhone rather than from the PC.
+- Turned the second sign-in step back on, with passkeys, Google Authenticator and sign-in prompts on the owner's iPhones.
+- Signed out every session on every device, including the one from March and the one from Romania.
 
-A full scan of 1,062,740 items on 12 December found nothing. That scan came from the same product that never flagged the malware folder. So it shows that nothing known to that product remains, and no more than that.
+A full scan of 1,062,740 items on 12 December found nothing. That scan came from the same product that never flagged the malware folder, so it shows only that nothing known to that product remains.
 
-Windows was not reinstalled again. The last reinstall had not removed the malware. This time the machine was cleaned item by item, against the records. The owner will reinstall if anything new turns up.
-
-**In the browser.** In the account's own Chrome profile he switched on Enhanced Safe Browsing and secure DNS. He switched the antivirus program's browser extension on in every profile, and removed two extensions he no longer needed.
-
-**On the Google account.** He changed the password twice, the second time from his iPhone rather than from the PC. He turned the second sign-in step back on, with passkeys, Google Authenticator and sign-in prompts on his iPhones. Then he signed out every session on every device, including the one from March and the one from Romania. At that point the only devices still signed in were his iPhones.
-
-**On the investment platform.** He switched login notifications on and removed a second email address from the account.
-
-**What can't be undone.** For nine months the malware could read every password saved in the browser on this PC. Every one of them has to be treated as known to the attacker.
+Windows was not reinstalled again. The last reinstall had not removed the malware, so this time the machine was cleaned item by item, against the records. A reinstall will follow only if anything new turns up.
 
 ### 9. Reference
 
