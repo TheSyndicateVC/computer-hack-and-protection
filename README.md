@@ -4,6 +4,8 @@
 
 *An account of an investigation carried out in December 2026 by the computer's owner together with Claude, an AI model made by Anthropic. Names, places, amounts and account details have been removed. The technical facts have not.*
 
+*For security engineers: the full technical report, with screenshots, indicators and method, is in [TECHNICAL-REPORT.md](TECHNICAL-REPORT.md).*
+
 ## Part I. The inbox that went quiet
 
 Nothing warned him. No antivirus alert appeared. The warnings Google had sent were not in his inbox, and neither were the notices from the platform that holds his investments.
