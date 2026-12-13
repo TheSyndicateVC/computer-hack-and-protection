@@ -300,6 +300,12 @@ Then came the question everyone asks after a cleanup: is the machine clean now? 
 
 That is also why Windows was not reinstalled a second time. The first reinstall had been trusted completely, and two minutes after it finished, the malware's folder was already on the disk. This time the machine was cleaned against the evidence, one finding at a time. A fresh reinstall stays in reserve for the day anything new turns up.
 
+Those measures dealt with what had been found. The harder part was everything the malware could have touched without leaving a trace. The owner and Claude settled on one working rule: anything that passed through this computer during those nine months counts as exposed until it has been checked. That rule turned the cleanup from a one-time fix into a plan of work.
+
+The plan runs outward from the machine. On the computer, the remaining system records are being read, the remote-access tool that support technicians once used is under review, and every program installed during the weeks of the attack is being confirmed or removed. In the browser, the same protection is going into every profile, not just one. Every password that was saved in the browser is being changed from a clean device. The owner's other mailboxes and accounts, personal and business, are getting the same audit the hacked one received. And the investment platform has been asked for its own records of the sign-ins, and for checks on new payees that do not depend on email alone.
+
+Two habits will outlast the cleanup. Once a week, Defender's settings and its exclusion list get a quick look, because that is exactly where this malware hid for nine months. And the findings are going to the researchers who track this malware family, so that the next victim's antivirus has a better chance of recognizing it. The doors the attacker used are now shut. The rest are being checked one by one, and the machine will be looked at regularly, not only after the next break-in.
+
 ### 9. Reference
 
 **Self-check list for Windows 11.** Each check takes a few minutes and needs no special tools.
