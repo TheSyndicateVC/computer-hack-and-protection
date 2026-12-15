@@ -30,7 +30,7 @@ A Windows 11 home PC carried a Node.js-based infostealer from 3 March to 11 Dece
 
 The files and behaviour match the campaign published as JSCEAL (Check Point), WEEVILPROXY (WithSecure) and MeadowLocust, spread through fake crypto-trading installers. A fake TradingView installer signed by "LLC Torgovyi Dom Energia", Moscow, a signer listed in Check Point's research, was later found in a cloud backup of an old Downloads folder.
 
-**Impact.** The owner's personal Gmail was taken over through a browser session that Google first recorded on 19 March, 16 days after the payload appeared. A mail rule hid incoming mail in the Trash. On 30 November someone at a keyboard requested a wire of an investment account's entire balance to an unknown overseas payee. The investment platform's partner bank held the wire for a compliance review; the owner found it on 10 December and it was cancelled. No money was lost.
+**Impact.** The owner's personal Gmail was taken over through a browser session that Google first recorded on 19 March, 16 days after the payload appeared. A mail rule hid incoming mail in the Trash. On 29 November, two minutes after a new Google sign-in from Romania, the attacker signed in to the owner's investment platform through "Sign in with Google" with a valid authenticator code. On 30 November the attacker requested a wire of an investment account's entire balance to an unknown overseas payee. The investment platform's partner bank held the wire for a compliance review; the owner found it on 10 December and it was cancelled. No money was lost.
 
 **Why it was missed for nine months.** Windows had been reinstalled on 3 March; the payload folder was written two minutes after the new Defender log began. Malwarebytes, registered as the antivirus, detected the launcher task on 5–6 March with the action "ignore", quarantined it on 13 March, and never flagged the payload in 26 scans. Defender was in passive mode, and its exclusion list skipped System32. Three rounds of technicians relied on scanner verdicts.
 
@@ -367,10 +367,14 @@ The account records matter here only because they connect the theft to the PC. T
 - **By 13 November** (the start of Google's security log), 2-Step Verification was off. No password change or recovery is logged between 13 November and 10 December. Google's critical alerts of 14 and 24 November were in the Trash.
 - **23 and 29 November:** "new sign-in on Windows" from Romania, made with the current password. The owner was not in Romania in 2026.
 - **29–30 November**, all in the session of 19 March: the phone finder, the owner's locality, the owner's name in Search and in AI Mode, "remote desktop chrome", sign-in pages of several cryptocurrency exchanges and a stablecoin issuer, a wallet extension's store page and a blockchain explorer. The owner's exchange accounts were not entered; they have their own protections, including two-step verification on his phone.
-- **30 November 13:36:** last activity in the session. **14:10:** an email arrived about an outgoing wire for the entire balance of one of the owner's investment accounts, to an unknown individual at an overseas bank. The bank partnering with the investment platform held it for a compliance review of an unknown payee and asked for an explanation three times (30 November, 4 and 8 December). All three emails were in the Trash, put there by a mail filter.
+- **29 November 07:16** (platform sign-in records): sign-in to the investment platform from Romania, Windows, Chrome, through "Sign in with Google" plus a valid authenticator code; not an emailed sign-in link and not a backup code. In that session the attacker viewed the portfolio, positions and transactions and tried five times to link a new bank account; all five failed. The platform's sign-in links of 11, 16 and 22 November had been requested from the owner's usual location, and those sign-ins used his password and authenticator code.
+- **30 November 07:53–07:54** (platform records): from the same browser, a new payee added and the wire requested. The platform saw no activity from the attacker's location after 1 December.
+- **30 November 13:36:** last activity in the Google session. **14:10:** the first email about the wire arrived. The wire was for the entire balance of one of the owner's investment accounts, to an unknown individual at an overseas bank. The bank partnering with the investment platform held it for a compliance review of an unknown payee and asked for an explanation three times (30 November, 4 and 8 December). All three emails were in the Trash, put there by a mail filter.
 - **10 December 22:17:** the owner regained control of the mailbox; **22:45:** he reported the wire as fraud. **11 December 14:05:** the wire was cancelled.
 
 **Why this points at the PC.** The passwords were unique, and no credentials had been typed into a phishing page. The main activity ran inside one long-lived session with no device name, not through new sign-ins. Copying the browser's session cookies and saved passwords is the core capability of the JSCEAL family. Published research describes it replaying Google sessions as well. A copied session explains the eight-month session with no device name; a copied saved password explains the sign-ins made with the current password. This is the best fit to the records, not proof of the exact mechanism.
+
+**The authenticator code.** The platform sign-in shows that the attacker also held a valid code from the owner's authenticator app. A time-based code is derived from a secret shared between the website and the app at set-up, plus the current time; anyone holding the secret produces identical codes, and the website cannot tell them apart. Documented routes for a secret or a live code to reach an attacker are: cloud backup (since April 2023 Google Authenticator, when signed in to a Google account, backs its codes up to that account and restores them on any device where the account signs in); capture of the set-up QR code or text from the screen or from a stored copy (the JSCEAL family can take screenshots, per published research); and a phishing page that relays a live code. Which route was used here is not established. The finding stands on its own: a valid authenticator code did not stop the attacker.
 
 ---
 
@@ -419,7 +423,7 @@ The same cycle drove the rest of the work. Each new find was put to a source tha
 | **"The mail filter cost the attacker the money"** | Proposed as an explanation and then withdrawn: the records did not support it. | Don't write an explanation into the record until a source supports it. |
 | **"No bank control caught it"** | Wrong. The compliance hold of the bank partnering with the platform kept the wire for ten days. | Check the other party's role before judging its controls. |
 | **The wire's timing** | It was briefly described as started hours before the discovery. It was requested on 30 November. | Every date in a report is checked against a timestamp. |
-| **The speed of the find** | The public article first said "within two days". The device's own file times show the folder was found about 12 minutes after the first command, and the task decoded 3 minutes later. The two days were the full check and hardening. | Reconstruct timings from timestamps, not from memory of the session. |
+| **The speed of the find** | It was first described as "within two days". The device's own file times show the folder was found about 12 minutes after the first command, and the task decoded 3 minutes later. The two days were the full check and hardening. | Reconstruct timings from timestamps, not from memory of the session. |
 
 The common thread is that most of these were shortcuts or early readings that later evidence corrected. The protocol now treats any claim without a fresh source as unverified.
 
@@ -479,7 +483,7 @@ For comparison, the state found on 11 December:
 - **Everything the browser held from 3 March to 11 December should be treated as stolen:** saved passwords, session cookies, autofill data. Saved passwords are to be deleted and recreated from a device the attacker never reached.
 - **The computer the cloud backup came from** has not been identified or checked.
 - **The nameless roots and the local proxy setting** mean that encrypted traffic on this PC may have been open to interception. Which sites were affected, if any, cannot be known from the PC.
-- **The investment platform's sign-in records for 29–30 November** have been requested from the platform. Until they arrive, how the attacker entered the platform account is not known.
+- **How the attacker had a valid authenticator code for the investment platform is not established.** Until it is, the platform's authenticator setup is treated as known to the attacker.
 
 ---
 
@@ -506,12 +510,14 @@ For comparison, the state found on 11 December:
 1. **Flag long-lived sessions with no device name.** A Windows session with no name and no location, active for eight months, was the clearest single sign of the theft.
 2. **Keep critical security alerts out of user filters.** Both critical alerts went to the Trash. Alerts about the account's own security should reach the user through a channel a mail filter cannot touch, such as a phone prompt.
 3. **Bind sessions to devices** so that a copied cookie cannot be replayed from another computer.
+4. **Make the risk of Authenticator cloud backup visible.** When Google Authenticator backs its codes up to a Google account, a takeover of that account can carry the second factor of every other site with it. Users should be told this plainly when they turn the backup on, and warned when backed-up codes are restored on a new device.
 
 ### For banks and investment platforms
 
 1. **Confirm new payees outside email.** The compliance hold saved the money, but its questions went by email to a mailbox the attacker controlled. A text or a call to a verified number would reach the account holder.
-2. **Make one-click sign-in links require the second factor**, so that control of a mailbox alone does not open the account.
+2. **Treat "Sign in with Google" from a new country and a new device as high risk.** Here it came two minutes after a fresh Google sign-in from Romania, was followed by five attempts to link a new bank account and, the next morning, by a new payee and a full-balance wire. An alert through a second channel at that first sign-in would have reached the owner.
 3. **Give account holders their own sign-in history** (times, addresses, devices). None was available to the owner here.
+4. **Offer hardware security keys or passkeys** for sign-in and for payment approval. A valid authenticator code was not enough to tell the attacker from the owner.
 
 ### For Anthropic
 
@@ -598,9 +604,12 @@ All times UTC−5. Lines marked *(inferred)* are not verified.
 | 14 and 24 Nov | Google critical alerts, both in the Trash |
 | 22 and 27 Nov | 13 failed outside connection attempts to AnyDesk's open port |
 | 23 Nov, 05:51 | New sign-in, Windows, Romania |
-| 29 Nov, 07:14 | New sign-in, Windows, Romania; attacker's searches begin 07:22 |
-| 30 Nov, 13:36 | Last activity in the hijacked session |
-| 30 Nov, 14:10 | Wire email (compliance review), to the Trash |
+| 29 Nov, 07:14 | New sign-in, Windows, Romania |
+| 29 Nov, 07:16 | Attacker signs in to the investment platform: "Sign in with Google" plus a valid authenticator code |
+| 29 Nov, 07:22 | Attacker's searches in Google begin |
+| 30 Nov, 07:53–07:54 | New payee added and wire requested on the investment platform |
+| 30 Nov, 13:36 | Last activity in the hijacked Google session |
+| 30 Nov, 14:10 | First email about the wire (compliance review), to the Trash |
 | 4 and 8 Dec | Follow-ups, to the Trash |
 | 10 Dec, 22:17 | Owner regains the mailbox |
 | 10 Dec, 22:45 | Owner reports the wire as fraud |
