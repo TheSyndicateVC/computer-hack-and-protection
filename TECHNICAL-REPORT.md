@@ -30,7 +30,7 @@ A Windows 11 home PC carried a Node.js-based infostealer from 3 March to 11 Dece
 
 The files and behaviour match the campaign published as JSCEAL (Check Point), WEEVILPROXY (WithSecure) and MeadowLocust, spread through fake crypto-trading installers. A fake TradingView installer signed by "LLC Torgovyi Dom Energia", Moscow, a signer listed in Check Point's research, was later found in a cloud backup of an old Downloads folder.
 
-**Impact.** The owner's personal Gmail was taken over through a browser session that Google first recorded on 19 March, 16 days after the payload appeared. A mail rule hid incoming mail in the Trash. On 29 November, two minutes after a new Google sign-in from Romania, the attacker signed in to the owner's investment platform through "Sign in with Google" with a valid authenticator code. On 30 November the attacker requested a wire of an investment account's entire balance to an unknown overseas payee. The investment platform's partner bank held the wire for a compliance review; the owner found it on 10 December and it was cancelled. No money was lost.
+**Impact.** The owner's personal Gmail was taken over through a browser session that Google first recorded on 19 March, 16 days after the payload appeared. A mail rule hid incoming mail in the Trash. On 29 November, two minutes after a new Google sign-in from Romania, the attacker signed in to the owner's investment platform through "Sign in with Google" with a valid authenticator code. The owner's Google Authenticator was backing up every entry to a second Google account of his, and that account held three Android-device sessions that were not his: first sign-ins on 28 February and 4 March, activity from Cherkasy, Ukraine on 29 July. That backup is the most likely source of the valid code. On 30 November the attacker requested a wire of an investment account's entire balance to an unknown overseas payee. The investment platform's partner bank held the wire for a compliance review; the owner found it on 10 December and it was cancelled. No money was lost.
 
 **Why it was missed for nine months.** Windows had been reinstalled on 3 March; the payload folder was written two minutes after the new Defender log began. Malwarebytes, registered as the antivirus, detected the launcher task on 5–6 March with the action "ignore", quarantined it on 13 March, and never flagged the payload in 26 scans. Defender was in passive mode, and its exclusion list skipped System32. Three rounds of technicians relied on scanner verdicts.
 
@@ -243,7 +243,7 @@ Every element of this implant is ordinary on its own. The danger came from the w
 | **Removing the launcher did not remove the payload** | Task quarantined 13 March; payload folder untouched; its data store written again on 15 March | The product treated the task as the whole threat. It never followed the task's actions to the files they started. |
 | **Surviving a reinstall** | Task file modified one second after the reinstalled Windows' first Defender log entry; payload written two minutes later; exclusions present with no record of being added | How this happened is not established. The effect was that the owner, the technicians and the antivirus all treated the PC as clean from 3 March. |
 | **Means of interception** | Five self-signed root certificates in the computer's trusted root store, with the subject `C=US` only and server authentication as their only purpose; a stored but disabled proxy setting pointing at `127.0.0.1:60765` | A root certificate like these makes intercepted HTTPS look valid to every browser that trusts the Windows store. The published family installs a local proxy with a self-signed root. The link between these artefacts and this implant is not proven (section 6.1). |
-| **Session theft** | A Google session with no device name, first signed in on 19 March, used for the attacker's searches in November | A copied session needs no password and no second step. It does not appear as a new sign-in. |
+| **Session theft** | A Google session with no device name, first signed in on 19 March, used for the attacker's searches in November; three "Android device" sessions in the owner's second Google account (first sign-ins 28 February and 4 March, activity from Ukraine on 29 July) | A copied session needs no password and no second step. It does not appear as a new sign-in. Per published research, the family also converts a stolen Google session into an Android-type token, which Google lists as an Android device. |
 
 **What follows from the table.** No single check would have found this. A scanner sees a legitimate runtime. A startup review sees nothing. A reinstall leaves it in place. An antivirus that detects the launcher removes the visible part and keeps a record of the rest without acting on it. The implant was not invisible; it was spread across places that each tool covers only in part. Finding it took a check that crossed those boundaries, which is what reading the products' own records did.
 
@@ -382,7 +382,32 @@ Documented routes for such a copy:
 2. **Cloud backup.** Since April 2023, Google Authenticator, when signed in to a Google account, stores every entry in that account and restores all of them to any device where that account signs in to the app. A takeover of the Google account carries the entries with it.
 3. **A phishing page** that relays a live code within its 30-second window.
 
-Which route was used here is not established. It can be narrowed: if the owner's authenticator app is signed in to a Google account the attacker controlled, route 2 was open; if the app is used without an account, route 2 is excluded. The finding stands on its own: a valid authenticator code did not stop the attacker.
+Which route was used is not proven. The evidence points to route 2.
+
+**The second Google account (the authenticator backup).** Records read on 14 December:
+
+- **The owner's Google Authenticator had cloud backup on.** The app's main screen showed a cloud icon with a check mark. The account panel named the Google account it was backing up to: a second, personal Google account of the owner's, not the hijacked mailbox. The app held about 40 entries. They included the investment platform, the money-transfer service, several crypto exchanges, a number of financial and deal platforms, and the second sign-in step of about a dozen of the owner's Google accounts, including the hijacked mailbox itself.
+- **That account's settings:** 2-Step Verification on since 29 December 2025; password last changed 22 February; authenticator added 22 February; Google prompt on 3 devices. Who made the 22 February changes is not established.
+- **That account's security log (last 28 days):** one event only, a new sign-in on Windows on 12 December from the owner's location. No new device signed in between mid-November and 14 December.
+- **That account's devices:** 16 Windows, 11 iPhone and 4 Mac sessions, all in places the owner has been. In addition, **three sessions on "Unknown device", all "Android device"**:
+  1. first sign-in **28 February**, no location, no recent activity shown;
+  2. first sign-in **4 March**, last activity **29 July 03:19, Cherkasy, Cherkasy Oblast, Ukraine**;
+  3. first sign-in **29 July**, activity **29 July 04:31, Cherkasy, Ukraine**; Google: "used only briefly, and not recently".
+- **The owner has never owned an Android phone** and has no connection to Cherkasy.
+- **All three were still signed in on 14 December.** They were signed out that evening ("Successfully signed out" each time, with Google's note that third-party apps given access on that device might still have access). The account's password was changed from the owner's iPhone, and Google Authenticator was switched to "Use Authenticator without an account".
+- **The account's "Delete a Google service" page** listed YouTube, Gmail, Google One, Google Pay and Blogger, and no Authenticator entry. There was no way from there to delete the backed-up entries.
+
+**Reading of the evidence.** Each point is marked as proven or inferred.
+
+- *Proven.* The implant was present before the 3 March reinstall: its files reappeared two minutes into the new installation. Its family copies Chromium cookies and saved passwords. The second account was signed in to Chrome on this PC. The first foreign Android session (28 February) precedes the reinstall by three days, and the second (4 March) follows it by one.
+- *Inferred, from published research.* The JSCEAL family replays stolen Google cookies through an automated browser to obtain an ANDROID-scope OAuth token. Such a token needs neither password nor second factor, and Google's device list would show it as an Android device. On that reading, the Ukrainian location is the geolocation of the attacker's infrastructure, not of a handset.
+- *Inferred, not proven.* An Android-scope sign-in to the account is the access Google Authenticator uses to restore backed-up entries onto a device. With it, the attacker could load every entry of the owner's authenticator into an app of their own. Google's records do not show whether the restore happened.
+- *Proven property of the method.* A TOTP secret does not expire. An entry copied by July would produce valid codes in November, and indefinitely, until the relying party re-enrolled the user.
+- *Times proven, link inferred.* 29 November 07:14: new sign-in to the hijacked mailbox from Romania, with its current password. 07:16: "Sign in with Google" to the investment platform from Romania, with a valid authenticator code. The code most likely came from the platform's entry in the backup held by the second account. 30 November 07:53–07:54: new payee and wire.
+- *Locations.* Romania for the mailbox and Ukraine for the second account show only that different egress points were used on different days. They do not establish different actors.
+- *Not proven.* That the Android sessions were produced by cookie-to-token replay, and that the backed-up entries were actually taken. The evidence is consistent with both. The other documented routes, a captured enrolment QR code and a relayed phishing code, are not excluded.
+
+The finding stands on its own: a valid authenticator code did not stop the attacker, and the account that held the backup of every code had been open to strangers since 28 February.
 
 ---
 
@@ -418,6 +443,8 @@ The breakthrough, run through that cycle:
 9. *Record*, then widen (section 6).
 
 The same cycle drove the rest of the work. Each new find was put to a source that could prove it wrong before it was written down.
+
+It also found the authenticator route. *Observe:* the investment platform reported a sign-in with a valid authenticator code. *Hypothesis:* the attacker held a copy of the platform's entry. *Prediction:* if the copy came from a backup, the owner's authenticator app would show backup on, and the account it backed up to would show a device the owner does not own. *Check:* the app's first screen showed backup on and named a second Google account that had never been audited. That account's device list held three Android-device sessions; the owner has no Android phone. *Record*, then act: the sessions were signed out and the entries re-enrolled.
 
 ### 8.3 What Claude got wrong, and the rule each mistake produced
 
@@ -469,6 +496,7 @@ All changes were made by the owner, at his decision, between 11 and 12 December.
 | 12 Dec | Controlled folder access on, with System32 added as a protected folder; weekly Defender full scan scheduled |
 | 12 Dec | Malwarebytes full custom scan of C: (2 h 41 min, 1,062,740 items): nothing found |
 | 12 Dec, 21:28 | Clean-up in one pass: proxy leftover cleared, Dropbox service deleted, six LAN-address certificates and keys deleted, Z-Library and McAfee leftovers deleted |
+| 14 Dec (accounts) | Second Google account: three foreign Android sessions signed out, password changed, Google Authenticator backup switched off. Investment platform, money-transfer service and three business mailboxes re-enrolled into Microsoft Authenticator (no backup section in its settings); business mailbox passwords changed; an unknown device first signed in on 4 February signed out of one mailbox |
 | 10–11 Dec (account side) | Mailbox password changed from the owner's phone; every Windows session signed out; 2-Step Verification on, with a passkey and an authenticator; recovery email verified; no mail filters left (checked 11 December); wire reported and cancelled |
 
 ![Defender after the fix](screenshots/fig09-defender-after.png)
@@ -491,7 +519,8 @@ For comparison, the state found on 11 December:
 - **Everything the browser held from 3 March to 11 December should be treated as stolen:** saved passwords, session cookies, autofill data. Saved passwords are to be deleted and recreated from a device the attacker never reached.
 - **The computer the cloud backup came from** has not been identified or checked.
 - **The nameless roots and the local proxy setting** mean that encrypted traffic on this PC may have been open to interception. Which sites were affected, if any, cannot be known from the PC.
-- **How the attacker had a valid authenticator code for the investment platform is not established.** Until it is, the platform's authenticator setup is treated as known to the attacker.
+- **The authenticator route is not proven.** The evidence points to the Google Authenticator backup in the owner's second Google account (section 7). The investment platform, the money-transfer service and the main business mailboxes were re-enrolled into an authenticator app without backup. Entries for accounts the owner chose to leave unchanged remain enrolled as before, and their old secrets must be treated as known to the attacker.
+- **The second account was open to the attacker's Android sessions from February to December.** Whatever that account held, including passwords saved in its Google password manager, should be treated as exposed.
 
 ---
 
@@ -519,6 +548,8 @@ For comparison, the state found on 11 December:
 2. **Keep critical security alerts out of user filters.** Both critical alerts went to the Trash. Alerts about the account's own security should reach the user through a channel a mail filter cannot touch, such as a phone prompt.
 3. **Bind sessions to devices** so that a copied cookie cannot be replayed from another computer.
 4. **Make the risk of Authenticator cloud backup visible.** When Google Authenticator backs its codes up to a Google account, a takeover of that account can carry the second factor of every other site with it. Users should be told this plainly when they turn the backup on, and warned when backed-up codes are restored on a new device.
+5. **Alert on new Android-device sessions in an account that holds an Authenticator backup.** Here three such sessions sat in that account from February to December with no alert, while the owner has never owned an Android phone.
+6. **Let users delete backed-up Authenticator data from the account itself.** The account's "Delete a Google service" page offered no Authenticator entry.
 
 ### For banks and investment platforms
 
@@ -595,11 +626,12 @@ All times UTC−5. Lines marked *(inferred)* are not verified.
 | 9 Jun 2025 | Installer file date; in the cloud backup from 6 Jul 2025 |
 | 29 Jan – 24 Feb 2026 | Three of the nameless roots created *(inferred, from symmetric validity)* |
 | 1–25 Feb 2026 | Six self-signed LAN-address certificates created |
+| 28 Feb 2026 | First foreign Android-device session in the owner's second Google account (the authenticator backup) |
 | 3 Mar 2026, 17:26:10 | Reinstalled Windows: first entry in Defender's configuration log |
 | 3 Mar, 17:26:11 | Malware task file last modified |
 | 3 Mar, 17:28 | Payload folder and files written |
 | 3 Mar, 17:28:58 | Third nameless root created *(inferred)* |
-| 4 Mar | Remote support session on the reinstalled system |
+| 4 Mar | Remote support session on the reinstalled system; second foreign Android-device session first signs in to the second Google account |
 | 5 Mar | Defender passive from here; Malwarebytes detects the task, action "ignore" |
 | 6 Mar | Detected again, "ignore" |
 | 8 Mar, 21:59 | Malwarebytes blocks the payload's `node.exe` reaching `orneryspeed[.]pro` |
@@ -607,6 +639,7 @@ All times UTC−5. Lines marked *(inferred)* are not verified.
 | 15 Mar, 19:39 | Payload's data store last written |
 | 19 Mar | Google session with no device name first signs in |
 | 25 May | Second remote support session; AnyDesk installed permanently |
+| 29 Jul, 03:19 and 04:31 | Android-device activity in the second Google account from Cherkasy, Ukraine; a third Android session first signs in |
 | 30 Oct | First account activity the owner did not make |
 | By 13 Nov | 2-Step Verification off |
 | 14 and 24 Nov | Google critical alerts, both in the Trash |
@@ -631,6 +664,8 @@ All times UTC−5. Lines marked *(inferred)* are not verified.
 | 11 Dec, about 22:55 | Payload folder deleted |
 | 11 Dec 23:07 – 12 Dec 01:16 | Defender full scan; installer found |
 | 12 Dec | Certificates, browsers, exports, hardening; Malwarebytes custom scan from 15:49; clean-up at 21:28 |
+| 14 Dec | Platform's sign-in records received: "Sign in with Google" plus a valid authenticator code |
+| 14 Dec, evening | Owner's Google Authenticator found backing up to a second Google account; three Android sessions found there and signed out; that account's password changed; backup switched off; platform, money-transfer service and main business mailboxes re-enrolled into an authenticator app without backup; business mailbox passwords changed |
 
 ---
 
