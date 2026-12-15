@@ -374,7 +374,15 @@ The account records matter here only because they connect the theft to the PC. T
 
 **Why this points at the PC.** The passwords were unique, and no credentials had been typed into a phishing page. The main activity ran inside one long-lived session with no device name, not through new sign-ins. Copying the browser's session cookies and saved passwords is the core capability of the JSCEAL family. Published research describes it replaying Google sessions as well. A copied session explains the eight-month session with no device name; a copied saved password explains the sign-ins made with the current password. This is the best fit to the records, not proof of the exact mechanism.
 
-**The authenticator code.** The platform sign-in shows that the attacker also held a valid code from the owner's authenticator app. A time-based code is derived from a secret shared between the website and the app at set-up, plus the current time; anyone holding the secret produces identical codes, and the website cannot tell them apart. Documented routes for a secret or a live code to reach an attacker are: cloud backup (since April 2023 Google Authenticator, when signed in to a Google account, backs its codes up to that account and restores them on any device where the account signs in); capture of the set-up QR code or text from the screen or from a stored copy (the JSCEAL family can take screenshots, per published research); and a phishing page that relays a live code. Which route was used here is not established. The finding stands on its own: a valid authenticator code did not stop the attacker.
+**The authenticator code.** The platform sign-in shows that the attacker also held a valid code from the owner's authenticator app. How such a code works matters to every reader of this report. At enrolment the website shows a QR code that carries a shared secret. The authenticator app stores it as one line in its list (an account entry) and, every 30 seconds, derives a six-digit code from that secret and the current time. The phone never contacts the website. The website derives the same code from its own copy of the secret and compares. Any device that has scanned the same QR code, or received the same entry by other means, shows identical codes at the same moment, and the website cannot tell them apart. The attacker therefore needed a copy of the entry, not the owner's phone.
+
+Documented routes for such a copy:
+
+1. **Capture of the enrolment QR code**, from the screen during set-up or from a stored screenshot, photo or file. According to published research, the JSCEAL family can take screenshots.
+2. **Cloud backup.** Since April 2023, Google Authenticator, when signed in to a Google account, stores every entry in that account and restores all of them to any device where that account signs in to the app. A takeover of the Google account carries the entries with it.
+3. **A phishing page** that relays a live code within its 30-second window.
+
+Which route was used here is not established. It can be narrowed: if the owner's authenticator app is signed in to a Google account the attacker controlled, route 2 was open; if the app is used without an account, route 2 is excluded. The finding stands on its own: a valid authenticator code did not stop the attacker.
 
 ---
 
